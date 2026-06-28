@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 public class TrustAccount : SavingsAccount
 {
@@ -14,14 +14,14 @@ public class TrustAccount : SavingsAccount
 
     public override bool Deposit(double amount)
     {
-        double depositAmount = amount;
+        bool success = base.Deposit(amount);
 
-        if (depositAmount >= 5000)
+        if (success && amount >= 5000)
         {
-            depositAmount += 50;
+            Balance += 50;
         }
 
-        return base.Deposit(depositAmount);
+        return success;
     }
 
     public override bool Withdraw(double amount)
@@ -31,7 +31,7 @@ public class TrustAccount : SavingsAccount
             return false;
         }
 
-        if (amount > Balance * 0.2)
+        if (amount > Balance * 0.20)
         {
             return false;
         }
